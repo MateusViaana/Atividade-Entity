@@ -1,0 +1,33 @@
+@model BancoDados.Models.Usuario
+
+@{
+    ViewData["Title"] = "Excluir Usuário";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 border-danger border-top-5">
+                <div class="card-body p-5 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 4rem;"></i>
+                    </div>
+                    <h2 class="card-title fw-bold text-danger">Tem certeza?</h2>
+                    <p class="lead mb-4">Você está prestes a excluir o usuário <strong>@Model.Nome</strong>. Esta ação não pode ser desfeita.</p>
+                    
+                    <div class="bg-light p-3 rounded mb-4 text-start shadow-sm">
+                        <p class="mb-1"><strong>Email:</strong> @Model.Email</p>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg shadow-sm">Sim, Excluir Agora</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Não, Manter Usuário</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
